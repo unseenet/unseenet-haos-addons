@@ -105,6 +105,31 @@ configuration:
   pull_interval:
     name: Catch-up interval (seconds)
     description: Seconds between catch-up pulls from each peer.
+  spread:
+    name: Send your own posts to the nodes it pulls from
+    description: >-
+      "auto" (as long as no peer you named takes pushes from it), "on" or "off".
+      This is how a new node's posts and announcement reach the shared network.
+  welcome_new:
+    name: Make room for new nodes
+    description: Also pull from one node that announced itself for the first time in the last week.
+  peering:
+    name: Peering agreements
+    description: >-
+      "auto": agree with other nodes in the shared network to push posts to each
+      other, by itself and within the limits below; "off": only the peers you name.
+  max_auto_peers:
+    name: Agreed peers at most
+    description: How many agreed peers the node keeps, at most one per operator.
+  peer_after_days:
+    name: Days of trial before asking
+    description: Ask only nodes it has pulled from well on this many different days.
+  peer_quiet_days:
+    name: Days before a silent peer is reported
+    description: An agreed peer that has not been in touch this long is reported in the log.
+  peer_remove_days:
+    name: Days before a silent peer is removed
+    description: An agreed peer silent this long, and no longer announced, is removed.
   max_clients:
     name: Most client connections
     description: Leave empty for what the machine can carry.

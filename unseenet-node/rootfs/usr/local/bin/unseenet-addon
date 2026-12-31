@@ -111,6 +111,10 @@ def node_toml(o: dict) -> str:
     ]
     for name, fmt in (("min_pow", int), ("max_size", int), ("ripen_to", int),
                       ("pull_interval", int), ("new_groups", toml_str),
+                      ("spread", toml_str), ("welcome_new", tbool),
+                      ("peering", toml_str), ("max_auto_peers", int),          # UN-RFC 0039
+                      ("peer_after_days", int), ("peer_quiet_days", int),
+                      ("peer_remove_days", int),
                       ("excludes", toml_str), ("min_ripe", toml_str),
                       ("honour_blocks", tbool), ("fetch", tbool)):
         if o.get(name) is not None and o.get(name) != "":

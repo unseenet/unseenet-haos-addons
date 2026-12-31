@@ -39,7 +39,12 @@ encrypted, so the nodes that carry it - yours included - see only ciphertext.
 A new node **peers by itself**. It announces itself in the network and pulls
 from a few other announced nodes (`auto_peers`, 3 by default, chosen at random
 and changed daily), so it gets the network's posts without anyone agreeing to
-anything. Most operators never need to name a peer.
+anything. From core 0.8 on it also agrees with a few of them to push posts to
+each other, both ways (`peering`): only with nodes it has already pulled from
+well for some days, at most four, one per operator, and always keeping one
+source from the network's signed node list. Agreed peers that go silent and
+stop announcing themselves are removed by themselves; peers you name never
+are. Most operators never need to name a peer.
 
 ## Peering with particular nodes
 
@@ -141,6 +146,13 @@ reference](https://unseenet.org/node/configuration/) tells more about each.
 | `refusal_groups` | `*` | ... posted in these groups. |
 | `ripen_to` | `1` | How far the node ripens its own key before announcing itself. |
 | `pull_interval` | `3600` | Seconds between catch-up pulls from each peer. |
+| `spread` | `auto` | Send your own posts and the node's announcement to the nodes it pulls from: `auto` (while no named peer takes pushes from it), `on`, `off`. |
+| `welcome_new` | `true` | Also pull from one node that announced itself for the first time in the last week. |
+| `peering` | `auto` | Peering agreements (core 0.8 on): agree with other nodes in the shared network to push to each other, by itself; `off`: only the `peers` you name. |
+| `max_auto_peers` | `4` | Agreed peers at most, one per operator. |
+| `peer_after_days` | `3` | Ask only nodes it has pulled from well on this many days. |
+| `peer_quiet_days` | `7` | An agreed peer silent this long is reported in the log. |
+| `peer_remove_days` | `30` | An agreed peer silent this long, and no longer announced, is removed. Peers you name are never removed. |
 | `max_clients` | auto | The most client connections open at once. |
 | `operator_key` | | Your identity key as the node's operator. |
 | `operator_contact` | | The Group ID of your contact inbox. |
