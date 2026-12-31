@@ -75,6 +75,13 @@ schema:
   # peering and announcing
   ripen_to: int(0,4)?
   pull_interval: int(60,86400)?
+  spread: list(auto|on|off)?
+  welcome_new: bool?
+  peering: list(auto|off)?
+  max_auto_peers: int(0,64)?
+  peer_after_days: int(0,30)?
+  peer_quiet_days: int(0,365)?
+  peer_remove_days: int(0,365)?
   max_clients: int(1,1000000)?
   # who runs it
   operator_key: match(^ed25519:[a-z2-7]{52}$)?
